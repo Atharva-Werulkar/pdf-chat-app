@@ -264,7 +264,14 @@ class _ChatScreenState extends State<ChatScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(_pdfName ?? 'PDF Chat Buddy'),
+        title: Text(
+          _pdfName ?? 'PDF Chat Buddy',
+          style: _pdfName != null
+              ? Theme.of(
+                  context,
+                ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold)
+              : Theme.of(context).textTheme.titleLarge,
+        ),
         actions: [
           if (_pdfFile != null)
             IconButton(
